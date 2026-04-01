@@ -1,0 +1,95 @@
+{
+	"id": "find_astro",
+	"title_key": "QUEST_FIND_ASTRO_TITLE",
+	"type": "SIDE",
+	"description_key": "QUEST_FIND_ASTRO_DESC",
+	"planet": "Prime",
+	"system": "Haven Mark",
+	"requires": [],
+	"steps": [
+		{
+			"id": "go_to_echo",
+			"name_key": "QUEST_FIND_ASTRO_STEP_GO_TO_ECHO",
+			"hidden": false,
+			"hint_key": ""
+		},
+		{
+			"id": "find_capsule",
+			"name_key": "QUEST_FIND_ASTRO_STEP_FIND_CAPSULE",
+			"hidden": false,
+			"hint_key": ""
+		},
+		{
+			"id": "give_water",
+			"name_key": "QUEST_FIND_ASTRO_STEP_GIVE_WATER",
+			"hidden": false,
+			"hint_key": "QUEST_FIND_ASTRO_HINT_GIVE_WATER"
+		},
+		{
+			"id": "gather_fake_evidence",
+			"name_key": "QUEST_FIND_ASTRO_STEP_GATHER_EVIDENCE",
+			"hidden": true,
+			"hint_key": "QUEST_FIND_ASTRO_HINT_GATHER_EVIDENCE"
+		},
+		{
+			"id": "return_to_prime",
+			"name_key": "QUEST_FIND_ASTRO_STEP_RETURN_PRIME",
+			"hidden": false,
+			"hint_key": "QUEST_FIND_ASTRO_HINT_RETURN_PRIME"
+		},
+		{
+			"id": "deliver_report",
+			"name_key": "QUEST_FIND_ASTRO_STEP_DELIVER_REPORT",
+			"hidden": false,
+			"hint_key": ""
+		}
+	],
+	"triggers": {
+		"on_system_enter": [
+			{
+				"system": "Echo Refuge",
+				"completes_step": "go_to_echo"
+			}
+		],
+		"on_planet_land": [
+			{
+				"planet": "Prime",
+				"system": "Haven Mark",
+				"completes_step": "return_to_prime"
+			}
+		],
+		"cargo_checks": [
+			{
+				"completes_step": "gather_fake_evidence",
+				"items": [
+					{ "path": "res://data/items/circuit_boards.tres", "count": 2 },
+					{ "path": "res://data/items/quantum_cells.tres", "count": 2 },
+					{ "path": "res://data/items/iron_ore.tres", "count": 5 }
+				]
+			}
+		],
+		"dialogue_triggers": [
+			{
+				"step": "give_water",
+				"requires_crew": "astro",
+				"requires_items": [
+					{ "path": "res://data/items/frozen_water_crystals.tres", "count": 5 }
+				],
+				"dialogue": "res://data/dialogue/astro_rescue_water.dialogue"
+			}
+		]
+	},
+	"rewards": {
+		"give_astro": [
+			{ "type": "MONEY", "amount": 10000 },
+			{ "type": "FACTION_REP", "target": "Lizards", "amount": 5 }
+		],
+		"trick": [
+			{ "type": "MONEY", "amount": 3000 },
+			{ "type": "FACTION_REP", "target": "Lizards", "amount": 5 }
+		]
+	},
+	"abandon_penalty": [
+		{ "type": "FACTION_REP", "target": "Lizards", "amount": -10 }
+	]
+}

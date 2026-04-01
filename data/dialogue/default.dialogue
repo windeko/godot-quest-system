@@ -1,0 +1,90 @@
+~ start
+Governor: Greetings, traveller.
+- Tell me about this planet.
+	Governor: There is little to say. Life goes on.
+	Governor: Anything else?
+	- Do you have any quests for me?
+		=> check_quests
+	- I'll be on my way.
+		=> END
+- Do you have any quests for me?
+	=> check_quests
+- I'll be on my way.
+	=> END
+
+~ check_quests
+if not GameState.has_planet_quests()
+	=> no_quests
+elif QuestManager.is_quest_active("find_astro")
+	if QuestManager.get_step_status("find_astro", "deliver_report") == "ACTIVE"
+		=> return_branch
+	else
+		=> quest_active
+elif QuestManager.is_quest_available("find_astro")
+	=> quest_offer
+else
+	=> no_quests
+
+~ quest_offer
+Governor: I am Professor Vrzorakh, Chief Geneticist of this station.
+Governor: We detected an anomalous biological signal originating from Echo Refuge. Frequency pattern: non-standard. Classification: unknown.
+Governor: I require a field operative to investigate the source and retrieve whatever is generating that signal. The data could be significant.
+- I'll take the job.
+	Governor: Acceptable. Proceed to Echo Refuge, locate the signal source, and return the specimen to me. Intact, if possible.
+	do QuestManager.accept_quest("find_astro")
+	=> END
+- Not interested.
+	Governor: Unfortunate. The signal will not persist indefinitely. Should you reconsider, I will be here.
+	=> END
+
+~ quest_active
+Governor: You have an active assignment. I expect results, not progress reports.
+=> END
+
+~ return_branch
+Governor: You have returned. Report. What did you find at Echo Refuge?
+if GameState.has_crew_member("astro")
+	if QuestManager.has_item_in_cargo("res://data/items/circuit_boards.tres", 2) and QuestManager.has_item_in_cargo("res://data/items/quantum_cells.tres", 2) and QuestManager.has_item_in_cargo("res://data/items/iron_ore.tres", 5)
+		=> moral_choice_full
+	else
+		=> moral_choice_handover
+else
+	Governor: You came back empty-handed. The signal source — where is it?
+	Governor: Return when you have something to report.
+	=> END
+
+~ moral_choice_full
+Governor: Proceed. What was the source of the signal?
+- I found a living creature. Here it is.
+	=> give_astro
+- The source was destroyed in the extraction. I recovered some salvage.
+	=> trick_professor
+
+~ moral_choice_handover
+Governor: Proceed. What was the source of the signal?
+- I found a living creature. Here it is.
+	=> give_astro
+
+~ give_astro
+Governor: A living organism. Unclassified genus. Remarkable.
+Governor: This will require extensive analysis. Tissue samples, neural mapping, genome sequencing.
+Governor: Your compensation has been processed. Efficient work, operative.
+do GameState.crew.erase("astro")
+do QuestManager.complete_step("find_astro", "deliver_report")
+do QuestManager.complete_quest("find_astro", "give_astro")
+=> END
+
+~ trick_professor
+Governor: Destroyed. That is... suboptimal.
+Governor: However, salvaged components may still contain residual trace data. Present them.
+do QuestManager.remove_from_cargo("res://data/items/circuit_boards.tres", 2)
+do QuestManager.remove_from_cargo("res://data/items/quantum_cells.tres", 2)
+do QuestManager.remove_from_cargo("res://data/items/iron_ore.tres", 5)
+Governor: Minimal yield, but acceptable. I will extract what I can. Your payment stands.
+do QuestManager.complete_step("find_astro", "deliver_report")
+do QuestManager.complete_quest("find_astro", "trick")
+=> END
+
+~ no_quests
+Governor: Not at the moment. Check back later, traveller.
+=> END

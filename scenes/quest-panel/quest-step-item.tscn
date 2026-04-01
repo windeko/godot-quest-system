@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://di0ctxw66rngv"]
+
+[ext_resource type="Script" uid="uid://ckrh1dj6u6cgj" path="res://scenes/ui/quest-panel/quest-step-item.gd" id="1_script"]
+
+[sub_resource type="StyleBoxFlat" id="SBFlat_hint"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0.784, 1, 0.25)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="SBFlat_hint_hover"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0, 0.784, 1, 0.1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0.784, 1, 0.5)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="QuestStepItem" type="HBoxContainer" unique_id=568474044]
+theme_override_constants/separation = 12
+script = ExtResource("1_script")
+
+[node name="Padding" type="MarginContainer" parent="." unique_id=1080615297]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="Content" type="HBoxContainer" parent="Padding" unique_id=1191533507]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="StatusCircle" type="PanelContainer" parent="Padding/Content" unique_id=221702690]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="StatusIcon" type="Label" parent="Padding/Content/StatusCircle" unique_id=1958212579]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StepName" type="Label" parent="Padding/Content" unique_id=1599630560]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 15
+text = "Step"
+
+[node name="HintButton" type="Button" parent="Padding/Content" unique_id=759892816]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.29, 0.353, 0.459, 1)
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("SBFlat_hint")
+theme_override_styles/pressed = SubResource("SBFlat_hint_hover")
+theme_override_styles/hover = SubResource("SBFlat_hint_hover")
+theme_override_styles/focus = SubResource("SBFlat_hint")
+text = "?"

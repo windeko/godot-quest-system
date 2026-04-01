@@ -1,0 +1,58 @@
+{
+	"id": "",
+	"title_key": "",
+	"type": "SIDE",
+	"description_key": "",
+	"planet": "",
+	"system": "",
+	"requires": [],
+	"steps": [
+		{
+			"id": "",
+			"name_key": "",
+			"hidden": false,
+			"hint_key": ""
+		}
+	],
+	"triggers": {
+		"on_system_enter": [
+			{
+				"system": "",
+				"completes_step": ""
+			}
+		],
+		"on_planet_land": [
+			{
+				"planet": "",
+				"system": "",
+				"completes_step": ""
+			}
+		],
+		"cargo_checks": [
+			{
+				"completes_step": "",
+				"items": [
+					{ "path": "", "count": 1 }
+				]
+			}
+		],
+		"dialogue_triggers": [
+			{
+				"step": "",
+				"requires_crew": "",
+				"requires_items": [
+					{ "path": "", "count": 1 }
+				],
+				"dialogue": ""
+			}
+		]
+	},
+	"rewards": {
+		"default": [
+			{ "type": "MONEY", "amount": 0 }
+		]
+	},
+	"abandon_penalty": [
+		{ "type": "FACTION_REP", "target": "", "amount": 0 }
+	]
+}

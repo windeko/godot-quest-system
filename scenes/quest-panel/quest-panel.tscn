@@ -1,0 +1,380 @@
+[gd_scene format=3 uid="uid://bee1nyufba4lj"]
+
+[ext_resource type="Script" uid="uid://cvi7dith5xsar" path="res://scenes/ui/quest-panel/quest-panel.gd" id="1_script"]
+[ext_resource type="FontFile" uid="uid://xao8ctvwoi56" path="res://assets/fonts/Exo2/static/Exo2-Bold.ttf" id="2_bold"]
+[ext_resource type="Texture2D" uid="uid://dnpn8huol2rgv" path="res://assets/icons/icon_quest_button_48.png" id="3_icon"]
+
+[sub_resource type="StyleBoxFlat" id="SBFlat_button"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.031, 0.063, 0.125, 0.85)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0.784, 1, 0.25)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="SBFlat_panel"]
+bg_color = Color(0.031, 0.063, 0.125, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0.784, 1, 0.25)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="SBFlat_header"]
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+bg_color = Color(0, 0.784, 1, 0.03)
+border_width_bottom = 1
+border_color = Color(0, 0.784, 1, 0.25)
+
+[sub_resource type="StyleBoxLine" id="SBLine_glow"]
+color = Color(0, 0.784, 1, 0.3)
+
+[sub_resource type="StyleBoxFlat" id="SBFlat_left_panel"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0, 0, 0, 0)
+border_width_right = 1
+border_color = Color(0, 0.784, 1, 0.25)
+
+[sub_resource type="StyleBoxFlat" id="SBFlat_close"]
+content_margin_left = 12.0
+content_margin_top = 4.0
+content_margin_right = 12.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0.784, 1, 0.25)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="SBFlat_abandon"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(0.957, 0.263, 0.212, 0.12)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.957, 0.263, 0.212, 0.35)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="QuestPanel" type="CanvasLayer" unique_id=583880159]
+layer = 3
+process_mode = 3
+script = ExtResource("1_script")
+
+[node name="ButtonBar" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -224.0
+offset_top = -80.0
+offset_right = -16.0
+offset_bottom = -16.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/separation = 8
+
+[node name="CargoButton" type="PanelContainer" parent="ButtonBar" groups=["button"]]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("SBFlat_button")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ButtonBar/CargoButton"]
+layout_mode = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="Icon" type="Label" parent="ButtonBar/CargoButton/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.784, 1, 1)
+theme_override_font_sizes/font_size = 32
+text = "⬡"
+horizontal_alignment = 1
+
+[node name="Label" type="Label" parent="ButtonBar/CargoButton/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.541, 0.608, 0.71, 1)
+theme_override_fonts/font = ExtResource("2_bold")
+theme_override_font_sizes/font_size = 14
+text = "CARGO_BUTTON"
+horizontal_alignment = 1
+
+[node name="QuestButton" type="PanelContainer" parent="ButtonBar" unique_id=812805537 groups=["button"]]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("SBFlat_button")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ButtonBar/QuestButton" unique_id=1163742948]
+layout_mode = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="Icon" type="Label" parent="ButtonBar/QuestButton/VBoxContainer" unique_id=1586728889]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.784, 1, 1)
+theme_override_font_sizes/font_size = 32
+text = "☰"
+horizontal_alignment = 1
+
+[node name="Label" type="Label" parent="ButtonBar/QuestButton/VBoxContainer" unique_id=1941208962]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.541, 0.608, 0.71, 1)
+theme_override_fonts/font = ExtResource("2_bold")
+theme_override_font_sizes/font_size = 14
+text = "QUEST_BUTTON"
+horizontal_alignment = 1
+
+[node name="MapButton" type="PanelContainer" parent="ButtonBar" groups=["button"]]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("SBFlat_button")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ButtonBar/MapButton"]
+layout_mode = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="Icon" type="Label" parent="ButtonBar/MapButton/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.784, 1, 1)
+theme_override_font_sizes/font_size = 32
+text = "✦"
+horizontal_alignment = 1
+
+[node name="Label" type="Label" parent="ButtonBar/MapButton/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.541, 0.608, 0.71, 1)
+theme_override_fonts/font = ExtResource("2_bold")
+theme_override_font_sizes/font_size = 14
+text = "MAP_BUTTON"
+horizontal_alignment = 1
+
+[node name="Overlay" type="Control" parent="." unique_id=602568257]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DimBg" type="ColorRect" parent="Overlay" unique_id=1059441458]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5)
+
+[node name="CenterContainer" type="CenterContainer" parent="Overlay" unique_id=426219605]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Overlay/CenterContainer" unique_id=1886010453]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(780, 520)
+layout_mode = 2
+theme_override_styles/panel = SubResource("SBFlat_panel")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Overlay/CenterContainer/Panel" unique_id=1885765113]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Header" type="PanelContainer" parent="Overlay/CenterContainer/Panel/VBoxContainer" unique_id=467406915]
+layout_mode = 2
+theme_override_styles/panel = SubResource("SBFlat_header")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Overlay/CenterContainer/Panel/VBoxContainer/Header" unique_id=923090662]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="Overlay/CenterContainer/Panel/VBoxContainer/Header/HBoxContainer" unique_id=665753548]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.929, 0.961, 1)
+theme_override_fonts/font = ExtResource("2_bold")
+theme_override_font_sizes/font_size = 13
+text = "QUEST_PANEL_TITLE"
+
+[node name="Spacer" type="Control" parent="Overlay/CenterContainer/Panel/VBoxContainer/Header/HBoxContainer" unique_id=1602289064]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CloseButton" type="Button" parent="Overlay/CenterContainer/Panel/VBoxContainer/Header/HBoxContainer" unique_id=1440521706]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.29, 0.353, 0.459, 1)
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("SBFlat_close")
+text = "QUEST_CLOSE"
+
+[node name="Body" type="HSplitContainer" parent="Overlay/CenterContainer/Panel/VBoxContainer" unique_id=1423648192]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 0
+dragging_enabled = false
+
+[node name="LeftScroll" type="ScrollContainer" parent="Overlay/CenterContainer/Panel/VBoxContainer/Body" unique_id=1105213675]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+
+[node name="LeftMargin" type="MarginContainer" parent="Overlay/CenterContainer/Panel/VBoxContainer/Body/LeftScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="QuestListContainer" type="VBoxContainer" parent="Overlay/CenterContainer/Panel/VBoxContainer/Body/LeftScroll/LeftMargin" unique_id=1007777864]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="RightScroll" type="ScrollContainer" parent="Overlay/CenterContainer/Panel/VBoxContainer/Body" unique_id=536447696]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RightMargin" type="MarginContainer" parent="Overlay/CenterContainer/Panel/VBoxContainer/Body/RightScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="DetailContainer" type="VBoxContainer" parent="Overlay/CenterContainer/Panel/VBoxContainer/Body/RightScroll/RightMargin" unique_id=1662530356]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="BadgeRow" type="HBoxContainer" parent="Overlay/CenterContainer/Panel/VBoxContainer/Body/RightScroll/RightMargin/DetailContainer" unique_id=1925041673]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="DetailTypeBadge" type="Label" parent="Overlay/CenterContainer/Panel/VBoxContainer/Body/RightScroll/RightMargin/DetailContainer/BadgeRow" unique_id=906663626]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_bold")
+theme_override_font_sizes/font_size = 12
+text = "SIDE"
+
+[node name="DetailStatus" type="Label" parent="Overlay/CenterContainer/Panel/VBoxContainer/Body/RightScroll/RightMargin/DetailContainer/BadgeRow" unique_id=528572071]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.784, 1, 1)
+theme_override_font_sizes/font_size = 12
+text = "ACTIVE"
+
+[node name="DetailTitle" type="Label" parent="Overlay/CenterContainer/Panel/VBoxContainer/Body/RightScroll/RightMargin/DetailContainer" unique_id=887340862]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.929, 0.961, 1)
+theme_override_fonts/font = ExtResource("2_bold")
+theme_override_font_sizes/font_size = 20
+text = "Quest Title"
+
+[node name="DetailDescription" type="Label" parent="Overlay/CenterContainer/Panel/VBoxContainer/Body/RightScroll/RightMargin/DetailContainer" unique_id=2004220376]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.541, 0.608, 0.71, 1)
+theme_override_font_sizes/font_size = 15
+text = "Description"
+autowrap_mode = 2
+
+[node name="Sep1" type="HSeparator" parent="Overlay/CenterContainer/Panel/VBoxContainer/Body/RightScroll/RightMargin/DetailContainer" unique_id=1671823838]
+layout_mode = 2
+theme_override_styles/separator = SubResource("SBLine_glow")
+
+[node name="AtlasNotesLabel" type="Label" parent="Overlay/CenterContainer/Panel/VBoxContainer/Body/RightScroll/RightMargin/DetailContainer" unique_id=1507949181]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.29, 0.353, 0.459, 1)
+theme_override_fonts/font = ExtResource("2_bold")
+theme_override_font_sizes/font_size = 12
+text = "QUEST_ATLAS_NOTES"
+
+[node name="StepsContainer" type="VBoxContainer" parent="Overlay/CenterContainer/Panel/VBoxContainer/Body/RightScroll/RightMargin/DetailContainer" unique_id=1220738719]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Sep2" type="HSeparator" parent="Overlay/CenterContainer/Panel/VBoxContainer/Body/RightScroll/RightMargin/DetailContainer" unique_id=1825972654]
+layout_mode = 2
+theme_override_styles/separator = SubResource("SBLine_glow")
+
+[node name="OutcomeLabel" type="Label" parent="Overlay/CenterContainer/Panel/VBoxContainer/Body/RightScroll/RightMargin/DetailContainer" unique_id=53889113]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.29, 0.353, 0.459, 1)
+theme_override_fonts/font = ExtResource("2_bold")
+theme_override_font_sizes/font_size = 12
+text = "QUEST_PROJECTED_OUTCOME"
+
+[node name="RewardsContainer" type="HFlowContainer" parent="Overlay/CenterContainer/Panel/VBoxContainer/Body/RightScroll/RightMargin/DetailContainer" unique_id=373698247]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="AbandonButton" type="Button" parent="Overlay/CenterContainer/Panel/VBoxContainer/Body/RightScroll/RightMargin/DetailContainer" unique_id=1099749698]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(0.957, 0.263, 0.212, 1)
+theme_override_fonts/font = ExtResource("2_bold")
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("SBFlat_abandon")
+text = "QUEST_ABANDON"
+
+[node name="EmptyState" type="CenterContainer" parent="Overlay/CenterContainer/Panel/VBoxContainer/Body/RightScroll/RightMargin" unique_id=1209360271]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="Overlay/CenterContainer/Panel/VBoxContainer/Body/RightScroll/RightMargin/EmptyState" unique_id=169629939]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.29, 0.353, 0.459, 1)
+theme_override_font_sizes/font_size = 14
+text = "QUEST_SELECT"
